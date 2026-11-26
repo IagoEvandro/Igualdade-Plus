@@ -35,3 +35,18 @@ def get_user_by_email(email):
     finally:
         cursor.close()
         connection.close()
+        
+def get_user_by_id(user_id):
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            "SELECT id, name, email FROM users WHERE id = %s",
+            (user_id,)
+        )
+        return cursor.fetchone()
+
+    finally:
+        cursor.close()
+        connection.close()

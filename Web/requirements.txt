@@ -3,4 +3,7 @@ uvicorn[standard]>=0.30
 pydantic[email]>=2.7
 pwdlib[argon2]>=0.2
 
+python-jose[cryptography]
+pwdlib[argon2]
+
 mysql-connector-python
