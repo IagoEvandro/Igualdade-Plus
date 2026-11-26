@@ -14,9 +14,7 @@ if (r) {
 
             const x = await fetch(API, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(d)
             });
 
@@ -42,36 +40,34 @@ if (l) {
         e.preventDefault();
 
         const m = document.getElementById('login-message');
-        m.textContent = 'Entrando...';
+        m.textContent = 'Autenticando...';
 
         try {
-            const d = Object.fromEntries(new FormData(l));
+            const formData = new FormData(l);
+
+            const email = formData.get('email');
+            const password = formData.get('password');
 
             const response = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    email: d.email,
-                    password: d.password
-                })
+                body: JSON.stringify({ email, password })
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.detail || 'Erro no login.');
+                throw new Error(data.detail || 'Falha no login.');
             }
 
             localStorage.setItem('access_token', data.access_token);
 
             m.textContent = 'Login realizado com sucesso.';
 
-            window.location.href = 'home.html';
-
         } catch (err) {
-            m.textContent = 'Erro: ' + err.message;
+            m.textContent = err.message;
         }
     });
 }
