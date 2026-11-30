@@ -15,11 +15,17 @@
         ☰
       </button>
       <nav id="nav">
-        <a href="/">Início</a
-        ><a href="/frontend/html/oportunidades.html">Oportunidades</a
-        ><a href="/frontend/html/publicar.html">Publicar</a
-        ><a href="/frontend/html/sobre.html">Sobre</a
-        ><a href="/frontend/html/login.html">Entrar</a>
+        <a href="/frontend/html/oportunidades.html">Oportunidades</a>
+        <a href="/frontend/html/publicar.html">Publicar</a>
+        <a href="/frontend/html/sobre.html">Sobre</a>
+
+        <a href="/frontend/html/login.html" id="login-link"> Entrar </a>
+
+        <a href="/frontend/html/cadastro.html" id="register-link"> Cadastro </a>
+
+        <span id="nav-user-name" hidden></span>
+
+        <a href="#" id="logout-button" hidden> Sair </a>
       </nav>
     </header>
     <main>
@@ -56,7 +62,8 @@
       <strong>igualdade+</strong>
       <p>Projeto estudantil alinhado à ODS 10 · Redução das desigualdades</p>
     </footer>
-    <script src="/frontend/js/nav.js" defer></script>
-    <script src="/frontend/js/opportunities-page.js" defer></script>
+    <script src="/frontend/js/api.js" defer></script>
+    <script src="/frontend/js/script.js" defer></script>
+    <script src="/frontend/js/auth-pages.js" defer></script>
   </body>
 </html>
