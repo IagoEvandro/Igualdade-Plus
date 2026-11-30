@@ -1,1 +1,144 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Igualdade+: oportunidades inclusivas alinhadas à ODS 10"><title>Igualdade+ | ODS 10</title><link rel="stylesheet" href="/frontend/css/style.css"></head><body><header><a class="brand" href="/">igualdade<span>+</span></a><button id="menu-toggle" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="/frontend/html/oportunidades.html">Oportunidades</a><a href="/frontend/html/publicar.html">Publicar</a><a href="/frontend/html/sobre.html">Sobre</a><a href="/frontend/html/login.html">Entrar</a><a href="/frontend/html/cadastro.html">Cadastro</a></nav></header><main><section class="hero"><div><small>ODS 10 · REDUÇÃO DAS DESIGUALDADES</small><h1>Oportunidades<br><span>para todos.</span></h1><p>Descubra e compartilhe iniciativas gratuitas de educação, inclusão digital e apoio comunitário.</p><a class="btn" href="#oportunidades">Explorar oportunidades</a></div><div class="visual"><div class="visual-card"><strong>10</strong><span>ODS<br>ONU</span></div></div></section><section id="sobre" class="section about"><div><small>PROPÓSITO</small><h2>O acesso também é uma oportunidade.</h2><p>O Igualdade+ reúne iniciativas e permite que a comunidade compartilhe oportunidades de forma simples, ajudando a ampliar o acesso à informação.</p></div><div class="number"><b>10</b><span>Redução das desigualdades</span></div></section><section id="oportunidades" class="section"><div class="heading"><div><small>EXPLORE</small><h2>Oportunidades</h2></div><input id="search" type="search" placeholder="Buscar oportunidades..." aria-label="Buscar oportunidades"></div><div id="cards" class="cards" aria-live="polite"></div><p id="empty" hidden>Nenhuma oportunidade encontrada.</p><p id="api-status" role="status"></p></section><section id="conta" class="section tinted"><div><small>COMUNIDADE</small><h2>Crie sua conta</h2><p>Cadastre-se para participar.</p></div><form id="account-form"><label>Nome<input id="account-name" required minlength="2" maxlength="80"></label><label>Email<input id="account-email" type="email" required maxlength="254"></label><label>Senha<input id="account-password" type="password" required minlength="8" maxlength="128"><small>Ao menos 8 caracteres.</small></label><button class="btn">Criar conta</button><p id="account-msg" role="status"></p></form></section><section id="publicar" class="section tinted"><div><small>COMPARTILHE</small><h2>Divulgue uma oportunidade</h2><p>Compartilhe um curso ou iniciativa comunitária.</p></div><form id="opportunity-form"><label>Nome<input id="opp-name" required minlength="2" maxlength="80"></label><label>Categoria<select id="category"><option>Educação</option><option>Inclusão digital</option><option>Comunidade</option><option>Acessibilidade</option></select></label><label>Descrição<textarea id="description" required minlength="5" maxlength="500"></textarea></label><button class="btn">Publicar</button><p id="publish-msg" role="status"></p></form></section></main><footer><strong>igualdade+</strong><p>Projeto estudantil alinhado à ODS 10</p></footer><script src="/frontend/js/script.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Igualdade+: oportunidades inclusivas alinhadas à ODS 10"
+    />
+    <title>Igualdade+ | ODS 10</title>
+    <link rel="stylesheet" href="/frontend/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">igualdade<span>+</span></a
+      ><button id="menu-toggle" aria-expanded="false" aria-controls="nav">
+        ☰
+      </button>
+      <nav id="nav">
+        <a href="/frontend/html/oportunidades.html">Oportunidades</a
+        ><a href="/frontend/html/publicar.html">Publicar</a
+        ><a href="/frontend/html/sobre.html">Sobre</a
+        ><a href="/frontend/html/login.html">Entrar</a
+        ><a href="/frontend/html/cadastro.html">Cadastro</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>ODS 10 · REDUÇÃO DAS DESIGUALDADES</small>
+          <h1>Oportunidades<br /><span>para todos.</span></h1>
+          <p>
+            Descubra e compartilhe iniciativas gratuitas de educação, inclusão
+            digital e apoio comunitário.
+          </p>
+          <a class="btn" href="#oportunidades">Explorar oportunidades</a>
+        </div>
+        <div class="visual">
+          <div class="visual-card">
+            <strong>10</strong><span>ODS<br />ONU</span>
+          </div>
+        </div>
+      </section>
+      <section id="sobre" class="section about">
+        <div>
+          <small>PROPÓSITO</small>
+          <h2>O acesso também é uma oportunidade.</h2>
+          <p>
+            O Igualdade+ reúne iniciativas e permite que a comunidade
+            compartilhe oportunidades de forma simples, ajudando a ampliar o
+            acesso à informação.
+          </p>
+        </div>
+        <div class="number">
+          <b>10</b><span>Redução das desigualdades</span>
+        </div>
+      </section>
+      <section id="oportunidades" class="section">
+        <div class="heading">
+          <div>
+            <small>EXPLORE</small>
+            <h2>Oportunidades</h2>
+          </div>
+          <input
+            id="search"
+            type="search"
+            placeholder="Buscar oportunidades..."
+            aria-label="Buscar oportunidades"
+          />
+        </div>
+        <div id="cards" class="cards" aria-live="polite"></div>
+        <p id="empty" hidden>Nenhuma oportunidade encontrada.</p>
+        <p id="api-status" role="status"></p>
+      </section>
+      <section id="conta" class="section tinted">
+        <div>
+          <small>COMUNIDADE</small>
+          <h2>Crie sua conta</h2>
+          <p>Cadastre-se para participar.</p>
+        </div>
+        <form id="account-form">
+          <label
+            >Nome<input
+              id="account-name"
+              required
+              minlength="2"
+              maxlength="80" /></label
+          ><label
+            >Email<input
+              id="account-email"
+              type="email"
+              required
+              maxlength="254" /></label
+          ><label
+            >Senha<input
+              id="account-password"
+              type="password"
+              required
+              minlength="8"
+              maxlength="128"
+            /><small>Ao menos 8 caracteres.</small></label
+          ><button class="btn">Criar conta</button>
+          <p id="account-msg" role="status"></p>
+        </form>
+      </section>
+      <section id="publicar" class="section tinted">
+        <div>
+          <small>COMPARTILHE</small>
+          <h2>Divulgue uma oportunidade</h2>
+          <p>Compartilhe um curso ou iniciativa comunitária.</p>
+        </div>
+        <form id="opportunity-form">
+          <label
+            >Nome<input
+              id="opp-name"
+              required
+              minlength="2"
+              maxlength="80" /></label
+          ><label
+            >Categoria<select id="category">
+              <option>Educação</option>
+              <option>Inclusão digital</option>
+              <option>Comunidade</option>
+              <option>Acessibilidade</option>
+            </select></label
+          ><label
+            >Descrição<textarea
+              id="description"
+              required
+              minlength="5"
+              maxlength="500"
+            ></textarea></label
+          ><button class="btn">Publicar</button>
+          <p id="publish-msg" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <strong>igualdade+</strong>
+      <p>Projeto estudantil alinhado à ODS 10</p>
+    </footer>
+    <script src="/frontend/js/script.js" defer></script>
+  </body>
+</html>
