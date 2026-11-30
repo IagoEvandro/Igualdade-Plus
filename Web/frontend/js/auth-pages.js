@@ -1,79 +1,124 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const API = "/api/auth";
+    const TOKEN_KEY = "access_token";
 
-const REGISTER_API = '/api/auth/register';
-const LOGIN_API = '/api/auth/login';
+    async function enviar(rota, dados) {
+        const resposta = await fetch(`${API}/${rota}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
 
-// Cadastro
-const registerForm = document.getElementById('register-form');
+        const resultado = await resposta.json().catch(() => ({}));
 
-if (registerForm) {
-    registerForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
+        if (!resposta.ok) {
+            throw new Error(
+                resultado.detail || "Não foi possível concluir a solicitação."
+            );
+        }
 
-        const message = document.getElementById('register-message');
-        message.textContent = 'Enviando...';
+        return resultado;
+    }
 
-        try {
-            const formData = new FormData(registerForm);
+    // Cadastro
+    const registerForm = document.getElementById("register-form");
 
-            const response = await fetch(REGISTER_API, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(Object.fromEntries(formData))
-            });
+    if (registerForm) {
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
 
-            const data = await response.json();
+            const message = document.getElementById("register-message");
+            message.textContent = "Enviando cadastro...";
 
-            if (!response.ok) {
-                throw new Error(data.detail || 'Não foi possível cadastrar.');
+            try {
+                const formData = new FormData(registerForm);
+
+                const dados = {
+                    name: String(formData.get("name") || "").trim(),
+                    email: String(formData.get("email") || "").trim(),
+                    password: String(formData.get("password") || "")
+                };
+
+                const resultado = await enviar("register", dados);
+
+                message.textContent =
+                    `Cadastro realizado com sucesso. ID: ${resultado.id}. Agora entre na sua conta.`;
+
+                registerForm.reset();
+
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+    }
+
+    // Login
+    const loginForm = document.getElementById("login-form");
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const message = document.getElementById("login-message");
+            const submitButton = loginForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            message.textContent = "Autenticando...";
+
+            if (submitButton) {
+                submitButton.disabled = true;
             }
 
-            message.textContent = 'Cadastro realizado com sucesso.';
-            registerForm.reset();
+            try {
+                const formData = new FormData(loginForm);
 
-        } catch (error) {
-            message.textContent = error.message;
-        }
-    });
-}
+                const dados = {
+                    email: String(formData.get("email") || "").trim(),
+                    password: String(formData.get("password") || "")
+                };
 
-// Login
-const loginForm = document.getElementById('login-form');
+                const resultado = await enviar("login", dados);
 
-if (loginForm) {
-    loginForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
+                if (!resultado.access_token) {
+                    throw new Error(
+                        "O servidor não retornou o token de autenticação."
+                    );
+                }
 
-        const message = document.getElementById('login-message');
-        message.textContent = 'Autenticando...';
+                localStorage.setItem(
+                    TOKEN_KEY,
+                    resultado.access_token
+                );
 
-        try {
-            const formData = new FormData(loginForm);
+                message.textContent = "Login realizado. Redirecionando...";
 
-            const response = await fetch(LOGIN_API, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    email: formData.get('email'),
-                    password: formData.get('password')
-                })
-            });
+                window.setTimeout(() => {
+                    window.location.replace("/");
+                }, 500);
 
-            const data = await response.json();
+            } catch (error) {
+                message.textContent = error.message;
 
-            if (!response.ok) {
-                throw new Error(data.detail || 'Falha no login.');
+                if (submitButton) {
+                    submitButton.disabled = false;
+                }
             }
+        });
+    }
 
-            localStorage.setItem('access_token', data.access_token);
+    // Logout
+    const logoutButton = document.getElementById("logout-button");
 
-            message.textContent = 'Login realizado com sucesso.';
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+            localStorage.removeItem(TOKEN_KEY);
 
-        } catch (error) {
-            message.textContent = error.message;
-        }
-    });
-}
+            window.location.replace(
+                "/frontend/html/login.html"
+            );
+        });
+    }
+});
