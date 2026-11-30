@@ -1,7 +1,77 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const API = "/api/auth";
     const TOKEN_KEY = "access_token";
 
+    // Exibe o menu para visitantes.
+    function mostrarVisitante() {
+        const login = document.getElementById("login-link");
+        const cadastro = document.getElementById("register-link");
+        const nome = document.getElementById("nav-user-name");
+        const sair = document.getElementById("logout-button");
+
+        if (login) login.hidden = false;
+        if (cadastro) cadastro.hidden = false;
+        if (nome) nome.hidden = true;
+        if (sair) sair.hidden = true;
+    }
+
+    // Exibe o menu para usuários autenticados.
+    function mostrarUsuario(usuario) {
+        const login = document.getElementById("login-link");
+        const cadastro = document.getElementById("register-link");
+        const nome = document.getElementById("nav-user-name");
+        const sair = document.getElementById("logout-button");
+
+        if (login) login.hidden = true;
+        if (cadastro) cadastro.hidden = true;
+
+        if (nome) {
+            nome.textContent = `Olá, ${usuario.name}`;
+            nome.hidden = false;
+        }
+
+        if (sair) sair.hidden = false;
+    }
+
+    // Consulta o usuário autenticado no backend.
+    async function atualizarMenu() {
+        const token = localStorage.getItem(TOKEN_KEY);
+
+        if (!token) {
+            mostrarVisitante();
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API}/me`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const usuario = await resposta.json();
+
+            if (resposta.status === 401) {
+                localStorage.removeItem(TOKEN_KEY);
+                mostrarVisitante();
+                return;
+            }
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível verificar a sessão.");
+            }
+
+            mostrarUsuario(usuario);
+
+        } catch (erro) {
+            console.error("Erro ao verificar sessão:", erro);
+            mostrarVisitante();
+        }
+    }
+
+    // Envio de requisições de autenticação.
     async function enviar(rota, dados) {
         const resposta = await fetch(`${API}/${rota}`, {
             method: "POST",
@@ -22,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return resultado;
     }
 
-    // Cadastro
+    // Cadastro.
     const registerForm = document.getElementById("register-form");
 
     if (registerForm) {
@@ -35,26 +105,24 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const formData = new FormData(registerForm);
 
-                const dados = {
+                const resultado = await enviar("register", {
                     name: String(formData.get("name") || "").trim(),
                     email: String(formData.get("email") || "").trim(),
                     password: String(formData.get("password") || "")
-                };
-
-                const resultado = await enviar("register", dados);
+                });
 
                 message.textContent =
-                    `Cadastro realizado com sucesso. ID: ${resultado.id}. Agora entre na sua conta.`;
+                    `Cadastro realizado com sucesso. ID: ${resultado.id}.`;
 
                 registerForm.reset();
 
-            } catch (error) {
-                message.textContent = error.message;
+            } catch (erro) {
+                message.textContent = erro.message;
             }
         });
     }
 
-    // Login
+    // Login.
     const loginForm = document.getElementById("login-form");
 
     if (loginForm) {
@@ -62,30 +130,24 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const message = document.getElementById("login-message");
-            const submitButton = loginForm.querySelector(
+            const button = loginForm.querySelector(
                 'button[type="submit"]'
             );
 
             message.textContent = "Autenticando...";
 
-            if (submitButton) {
-                submitButton.disabled = true;
-            }
+            if (button) button.disabled = true;
 
             try {
                 const formData = new FormData(loginForm);
 
-                const dados = {
+                const resultado = await enviar("login", {
                     email: String(formData.get("email") || "").trim(),
                     password: String(formData.get("password") || "")
-                };
-
-                const resultado = await enviar("login", dados);
+                });
 
                 if (!resultado.access_token) {
-                    throw new Error(
-                        "O servidor não retornou o token de autenticação."
-                    );
+                    throw new Error("Token de autenticação não recebido.");
                 }
 
                 localStorage.setItem(
@@ -93,32 +155,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     resultado.access_token
                 );
 
-                message.textContent = "Login realizado. Redirecionando...";
+                message.textContent = "Login realizado! Redirecionando...";
 
-                window.setTimeout(() => {
-                    window.location.replace("/");
-                }, 500);
+                window.location.replace("/");
 
-            } catch (error) {
-                message.textContent = error.message;
+            } catch (erro) {
+                message.textContent = erro.message;
 
-                if (submitButton) {
-                    submitButton.disabled = false;
-                }
+                if (button) button.disabled = false;
             }
         });
     }
 
-    // Logout
+    // Logout.
     const logoutButton = document.getElementById("logout-button");
 
     if (logoutButton) {
-        logoutButton.addEventListener("click", () => {
+        logoutButton.addEventListener("click", (event) => {
+            event.preventDefault();
+
             localStorage.removeItem(TOKEN_KEY);
 
-            window.location.replace(
-                "/frontend/html/login.html"
-            );
+            window.location.replace("/");
         });
     }
+
+    // Atualiza o menu ao carregar a página.
+    atualizarMenu();
 });
