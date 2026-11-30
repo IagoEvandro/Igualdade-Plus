@@ -1,34 +1,75 @@
-<form id="login-form">
-    <h2>Entrar</h2>
-
-    <label>
-        Email
-        <input
-            type="email"
-            name="email"
-            id="login-email"
-            required
-            autocomplete="email"
-        >
-    </label>
-
-    <label>
-        Senha
-        <input
-            type="password"
-            name="password"
-            id="login-password"
-            required
-            autocomplete="current-password"
-        >
-    </label>
-
-    <button class="btn" type="submit">Entrar</button>
-
-    <p id="login-message" role="status"></p>
-
-    <p>
-        Não possui conta?
-        <a href="/frontend/html/cadastro.html">Cadastre-se</a>
-    </p>
-</form>
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Igualdade+ - oportunidades inclusivas" />
+    <title>Login | Igualdade+</title>
+    <link rel="stylesheet" href="/frontend/css/style.css" />
+    <link rel="stylesheet" href="/frontend/css/pages.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">igualdade<span>+</span></a
+      ><button id="menu-toggle" aria-expanded="false" aria-controls="nav">
+        ☰
+      </button>
+      <nav id="nav">
+        <a href="/">Início</a
+        ><a href="/frontend/html/oportunidades.html">Oportunidades</a
+        ><a href="/frontend/html/publicar.html">Publicar</a
+        ><a href="/frontend/html/sobre.html">Sobre</a
+        ><a href="/frontend/html/login.html">Entrar</a>
+      </nav>
+    </header>
+    <main>
+      <section class="section auth-wrap">
+        <div class="auth-intro">
+          <small>FAÇA PARTE</small>
+          <h1>Compartilhe e<br /><span>descubra.</span></h1>
+          <p>Informe seus dados de acesso do Igualdade+.</p>
+        </div>
+        <form id="login-form">
+            <h2>Entrar</h2>
+        
+            <label>
+                Email
+                <input
+                    type="email"
+                    name="email"
+                    id="login-email"
+                    required
+                    autocomplete="email"
+                >
+            </label>
+        
+            <label>
+                Senha
+                <input
+                    type="password"
+                    name="password"
+                    id="login-password"
+                    required
+                    autocomplete="current-password"
+                >
+            </label>
+        
+            <button class="btn" type="submit">Entrar</button>
+        
+            <p id="login-message" role="status"></p>
+        
+            <p>
+                Não possui conta?
+                <a href="/frontend/html/cadastro.html">Cadastre-se</a>
+            </p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <strong>igualdade+</strong>
+      <p>Projeto estudantil alinhado à ODS 10 · Redução das desigualdades</p>
+    </footer>
+    <script src="/frontend/js/nav.js" defer></script>
+    <script src="/frontend/js/auth-pages.js" defer></script>
+  </body>
+</html>
